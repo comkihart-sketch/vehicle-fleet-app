@@ -44,13 +44,11 @@ const FleetMap = dynamic(() => import("@/components/FleetMap"), {
 });
 
 const PRESET_DESTINATIONS = [
-  { name: "ศูนย์ราชการแจ้งวัฒนะ", lat: 13.8819, lng: 100.5653 },
-  { name: "ท่าอากาศยานสุวรรณภูมิ", lat: 13.69, lng: 100.7501 },
-  { name: "ท่าอากาศยานดอนเมือง", lat: 13.9126, lng: 100.6067 },
-  { name: "นิคมอุตสาหกรรมบางชัน", lat: 13.7944, lng: 100.7031 },
-  { name: "เมกาบางนา / บางนา-ตราด", lat: 13.6462, lng: 100.68 },
-  { name: "นิคมอุตสาหกรรมอมตะซิตี้ ชลบุรี", lat: 13.4285, lng: 101.0033 },
-  { name: "เซ็นทรัลเวิลด์ / ราชประสงค์", lat: 13.7466, lng: 100.5393 },
+  { name: "ด่านพรมแดนคลองลึก / ตลาดโรงเกลือ", lat: 13.6615, lng: 102.5487 },
+  { name: "โรงพยาบาลอรัญประเทศ", lat: 13.6889, lng: 102.5067 },
+  { name: "โรงพยาบาลสมเด็จพระยุพราชสระแก้ว", lat: 13.8166, lng: 102.0725 },
+  { name: "ศาลากลางจังหวัดสระแก้ว", lat: 13.824, lng: 102.0646 },
+  { name: "สถานีขนส่ง/ตัวเมืองอรัญประเทศ", lat: 13.6929, lng: 102.5015 },
 ];
 
 const STATUS_BADGE: Record<
@@ -121,8 +119,8 @@ export default function AdminDashboard({ currentUser }: { currentUser: User }) {
     driver_id: "",
     title: "",
     destination_name: "",
-    destination_lat: "13.7466",
-    destination_lng: "100.5393",
+    destination_lat: "13.7116898",
+    destination_lng: "102.4774905",
     requester_name: "",
     scheduled_at: new Date(Date.now() + 30 * 60000).toISOString().slice(0, 16),
     notes: "",
@@ -722,7 +720,7 @@ export default function AdminDashboard({ currentUser }: { currentUser: User }) {
                     </span>
                     <span className="flex items-center gap-1.5">
                       <span className="w-3 h-3 rounded bg-slate-900 inline-block" />
-                      HQ สำนักงานใหญ่
+                      HQ รพ.เกษมราษฎร์ อรัญประเทศ
                     </span>
                   </div>
                 </div>
