@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded square background -->
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+
+  <!-- Subtle GPS pulse dot top-right -->
+  <circle cx="49" cy="15" r="7" fill="#34d399" fill-opacity="0.28" />
+  <circle cx="49" cy="15" r="4" fill="#34d399" />
+
+  <!-- Clean white car icon -->
+  <path
+    d="M17 31 L21.5 21.5 C22.5 19.5 24.5 18.5 26.8 18.5 H37.2 C39.5 18.5 41.5 19.5 42.5 21.5 L47 31 H49 C51.2 31 53 32.8 53 35 V42 C53 43.7 51.7 45 50 45 H48 V47.5 C48 49.2 46.7 50.5 45 50.5 H42.5 C40.8 50.5 39.5 49.2 39.5 47.5 V45 H24.5 V47.5 C24.5 49.2 23.2 50.5 21.5 50.5 H19 C17.3 50.5 16 49.2 16 47.5 V45 H14 C12.3 45 11 43.7 11 42 V35 C11 32.8 12.8 31 15 31 H17 Z"
+    fill="#ffffff"
+  />
+  <!-- Windshield -->
+  <path
+    d="M23.5 22.5 H40.5 L43.5 30 H20.5 L23.5 22.5 Z"
+    fill="#1d4ed8"
+  />
+  <!-- Headlights -->
+  <circle cx="19" cy="38" r="2.6" fill="#2563eb" />
+  <circle cx="45" cy="38" r="2.6" fill="#2563eb" />
+  <!-- Center grille -->
+  <rect x="26" y="36.8" width="12" height="2.4" rx="1.2" fill="#93c5fd" />
+</svg>
