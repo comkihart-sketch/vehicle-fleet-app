@@ -126,24 +126,25 @@ async function runInitSchema() {
     `;
   }
 
-  // Ensure real department drivers exist (password blank -> set on first login)
-  const initialDrivers: Array<{
+  // Ensure real department staff exist (password blank -> set on first login)
+  const initialStaff: Array<{
     username: string;
     name: string;
+    role: "ADMIN" | "DRIVER";
     color: string;
   }> = [
-    { username: "0698", name: "พชรพล สิงห์ลอ", color: "#0284c7" },
-    { username: "0175", name: "ธีรชัย ระมั่งทอง", color: "#059669" },
-    { username: "0047", name: "อภิชาติ สรวลสันต์", color: "#d97706" },
-    { username: "0092", name: "เสกสรรค์ คำสวรรค์", color: "#7c3aed" },
-    { username: "0011", name: "อัครศักดิ์ ศูนย์โศรก", color: "#e11d48" },
+    { username: "0175", name: "ธีรชัย ระมั่งทอง", role: "ADMIN", color: "#1e40af" },
+    { username: "0698", name: "พชรพล สิงห์ลอ", role: "DRIVER", color: "#0284c7" },
+    { username: "0047", name: "อภิชาติ สรวลสันต์", role: "DRIVER", color: "#d97706" },
+    { username: "0092", name: "เสกสรรค์ คำสวรรค์", role: "DRIVER", color: "#7c3aed" },
+    { username: "0011", name: "อัครศักดิ์ ศูนย์โศรก", role: "DRIVER", color: "#e11d48" },
   ];
 
-  for (const d of initialDrivers) {
+  for (const s of initialStaff) {
     await sql`
       INSERT INTO users (username, password, name, phone, role, avatar_color, created_at)
-      VALUES (${d.username}, '', ${d.name}, '', 'DRIVER', ${d.color}, ${now})
-      ON CONFLICT (username) DO NOTHING
+      VALUES (${s.username}, '', ${s.name}, '', ${s.role}, ${s.color}, ${now})
+      ON CONFLICT (username) DO UPDATE SET role = EXCLUDED.role, avatar_color = EXCLUDED.avatar_color
     `;
   }
 }
