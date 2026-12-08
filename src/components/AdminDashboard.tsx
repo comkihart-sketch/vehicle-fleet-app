@@ -153,7 +153,7 @@ export default function AdminDashboard({ currentUser }: { currentUser: User }) {
   const [addUserError, setAddUserError] = useState("");
   const [newUser, setNewUser] = useState({
     username: "",
-    password: "1234",
+    password: "",
     name: "",
     phone: "",
     role: "DRIVER",
@@ -375,7 +375,7 @@ export default function AdminDashboard({ currentUser }: { currentUser: User }) {
     }
     setNewUser({
       username: "",
-      password: "1234",
+      password: "",
       name: "",
       phone: "",
       role: "DRIVER",
@@ -1868,12 +1868,11 @@ export default function AdminDashboard({ currentUser }: { currentUser: User }) {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    รหัสผ่าน *
+                    รหัสผ่าน (เว้นว่าง = ตั้งเองครั้งแรก)
                   </label>
                   <input
-                    required
                     type="text"
-                    placeholder="เช่น 1234"
+                    placeholder="เว้นว่างไว้เพื่อให้ตั้งเอง"
                     value={newUser.password}
                     onChange={(e) =>
                       setNewUser({ ...newUser, password: e.target.value })

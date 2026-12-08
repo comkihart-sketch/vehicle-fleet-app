@@ -125,6 +125,27 @@ async function runInitSchema() {
       ON CONFLICT (username) DO NOTHING
     `;
   }
+
+  // Ensure real department drivers exist (password blank -> set on first login)
+  const initialDrivers: Array<{
+    username: string;
+    name: string;
+    color: string;
+  }> = [
+    { username: "0698", name: "พชรพล สิงห์ลอ", color: "#0284c7" },
+    { username: "0175", name: "ธีรชัย ระมั่งทอง", color: "#059669" },
+    { username: "0047", name: "อภิชาติ สรวลสันต์", color: "#d97706" },
+    { username: "0092", name: "เสกสรรค์ คำสวรรค์", color: "#7c3aed" },
+    { username: "0011", name: "อัครศักดิ์ ศูนย์โศรก", color: "#e11d48" },
+  ];
+
+  for (const d of initialDrivers) {
+    await sql`
+      INSERT INTO users (username, password, name, phone, role, avatar_color, created_at)
+      VALUES (${d.username}, '', ${d.name}, '', 'DRIVER', ${d.color}, ${now})
+      ON CONFLICT (username) DO NOTHING
+    `;
+  }
 }
 
 export async function getDb() {

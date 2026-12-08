@@ -21,9 +21,9 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const { username, password, name, phone, role, avatar_color } = body;
-    if (!username || !password || !name) {
+    if (!username || !name) {
       return NextResponse.json(
-        { error: "กรุณากรอกข้อมูลให้ครบถ้วน" },
+        { error: "กรุณากรอกชื่อ-นามสกุล และ Username ให้ครบถ้วน" },
         { status: 400 }
       );
     }
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       INSERT INTO users (username, password, name, phone, role, avatar_color, created_at)
       VALUES (
         ${String(username).trim().toLowerCase()},
-        ${String(password)},
+        ${password ? String(password) : ""},
         ${String(name).trim()},
         ${phone || ""},
         ${role === "ADMIN" ? "ADMIN" : "DRIVER"},
